@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>قِمَم سيبراني | ريماس القحطاني - التقييم العملي المتقدم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ========== ROOT VARIABLES - DARK MOVING THEME ========== */
+        :root {
+            --bg-deep: #05070f;
+            --bg-surface: #0a0f1a;
+            --card-bg: rgba(12, 18, 28, 0.75);
+            --border-cyber: rgba(0, 255, 255, 0.35);
+            --text-main: #eef2ff;
+            --text-muted: #9ca3af;
+            --cyber-glow: #00f0ff;
+            --gold-peak: #d4a843;
+            --red-alert: #e5484d;
+            --green-success: #22c55e;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Inter', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.2s;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* LIGHT THEME */
+        body.light {
+            --bg-deep: #f5f3ef;
+            --bg-surface: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --border-cyber: rgba(212, 168, 67, 0.5);
+            --text-main: #1a2b4c;
+            --text-muted: #4b5563;
+            --cyber-glow: #1e4d2b;
+        }
+
+        /* animated gradient mesh background */
+        .moving-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(0,240,255,0.08) 0%, rgba(10,15,26,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            animation: slowDrift 18s infinite alternate;
+        }
+        body.light .moving-bg {
+            background: radial-gradient(circle at 20% 30%, rgba(212,168,67,0.1) 0%, rgba(245,243,239,0) 70%);
+        }
+        @keyframes slowDrift {
+            0% { transform: translate(0%, 0%) scale(1); opacity: 0.6; }
+            100% { transform: translate(2%, 3%) scale(1.2); opacity: 1; }
+        }
+
+        /* Cyber topographic overlay */
+        .cyber-topo {
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800' opacity='0.04'%3E%3Cpath fill='none' stroke='%2300f0ff' stroke-width='1.2' d='M120,180 Q200,120 280,200 T400,180 T540,230 T680,170 M60,380 Q140,310 240,410 T380,380 T560,430 T720,370 M30,590 Q130,500 230,610 T380,580 T550,640 T720,590'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 280px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* canvas mouse trail */
+        #mouseCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 28px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* modern glass card with balanced padding */
+        .card-cyber {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-cyber);
+            border-radius: 32px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.3);
+        }
+        .card-cyber:hover {
+            border-color: var(--cyber-glow);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px rgba(0,240,255,0.15);
+        }
+
+        /* buttons */
+        .btn-primary {
+            background: linear-gradient(105deg, var(--cyber-glow), #b8860b);
+            border: none;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+            color: #0a0f1a;
+            transition: 0.2s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 14px var(--cyber-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--cyber-glow);
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-weight: 600;
+            color: var(--cyber-glow);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            background: var(--cyber-glow);
+            color: #0a0f1a;
+        }
+
+        /* skill bar */
+        .skill-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyber-glow), var(--gold-peak));
+            border-radius: 30px;
+            transition: width 1s ease-out;
+        }
+
+        /* badges */
+        .badge-level {
+            background: rgba(0,240,255,0.15);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-right: 2px solid var(--cyber-glow);
+        }
+
+        /* grid balance */
+        .grid-balanced {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        /* header */
+        .header-glass {
+            background: rgba(5, 7, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-cyber);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        body.light .header-glass {
+            background: rgba(245, 243, 239, 0.85);
+        }
+
+        /* floating animation for elements */
+        @keyframes floatGlow {
+            0% { text-shadow: 0 0 2px var(--cyber-glow); opacity: 0.9; }
+            100% { text-shadow: 0 0 8px var(--cyber-glow); opacity: 1; }
+        }
+        .glow-text {
+            animation: floatGlow 2s infinite alternate;
+        }
+
+        /* theme toggle */
+        .theme-switch {
+            background: var(--bg-surface);
+            border-radius: 40px;
+            padding: 6px 12px;
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            border: 1px solid var(--border-cyber);
+        }
+
+        @media (max-width: 900px) {
+            .container { padding: 0 20px; }
+            .grid-balanced { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="mouseCanvas"></canvas>
+    <div class="moving-bg"></div>
+    <div class="cyber-topo"></div>
+
+    <!-- Header -->
+    <div class="header-glass">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <svg width="44" height="44" viewBox="0 0 100 100" fill="none">
+                    <path d="M18 68 L45 22 L72 68 H18Z" fill="#1E4D2B" stroke="#D4A843" stroke-width="2"/>
+                    <path d="M45 22 L58 48 L32 48 L45 22Z" fill="#D4A843" opacity="0.95"/>
+                    <rect x="42" y="53" width="12" height="14" rx="3" fill="#F5F3EF" stroke="#1A2B4C" stroke-width="1"/>
+                    <circle cx="48" cy="60" r="2.5" fill="#1A2B4C"/>
+                    <path d="M72 68 L88 44 L104 68 H72Z" fill="#1E4D2B" stroke="#D4A843" stroke-width="1.5"/>
+                </svg>
+                <span style="font-weight: 900; font-size: 1.7rem;">قِمَم <span style="color: var(--cyber-glow);">CYBER</span></span>
+            </div>
+            <div style="display: flex; gap: 28px; align-items: center;">
+                <div style="display: flex; gap: 22px;">
+                    <a href="#" style="color: var(--text-main); font-weight: 500;">لوحة القيادة</a>
+                    <a href="#" style="color: var(--text-main); font-weight: 500;">ميدان المهام</a>
+                    <a href="#" style="color: var(--text-main); font-weight: 500;">ملفي المهاري</a>
+                </div>
+                <div class="theme-switch" id="themeToggleBtn">
+                    <i class="fas fa-moon" style="color: var(--cyber-glow);"></i>
+                    <i class="fas fa-sun" style="color: var(--gold-peak);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container" style="margin-top: 38px; margin-bottom: 50px;">
+        <!-- بطاقة الهوية مع المشرفين والمستوى - Balanced -->
+        <div class="card-cyber" style="padding: 32px 36px; margin-bottom: 42px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 25px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <i class="fas fa-user-shield" style="font-size: 2rem; color: var(--cyber-glow);"></i>
+                        <h1 style="font-size: 2rem; font-weight: 800;">ريماس القحطاني</h1>
+                        <span class="badge-level"><i class="fas fa-chart-line"></i> المستوى: خبير سيبراني - القمة الذهبية</span>
+                    </div>
+                    <p style="font-size: 1.1rem; margin-top: 12px; color: var(--cyber-glow);"><i class="fas fa-laptop-code"></i> الأمن السيبراني | اختراق أخلاقي | استجابة للحوادث</p>
+                    <p class="glow-text" style="color: var(--text-muted);">"التقييم عبر المحاكاة الواقعية، لا الحفظ النظري — من وديان عسير إلى قمم السيبرانية"</p>
+                </div>
+                <div style="background: rgba(0,240,255,0.08); border-radius: 28px; padding: 18px 28px; min-width: 250px;">
+                    <div><i class="fas fa-chalkboard-user" style="color: var(--cyber-glow);"></i> <strong>المشرف الأكاديمي:</strong> User Not Found</div>
+                    <div style="margin-top: 8px;"><i class="fas fa-hard-hat" style="color: var(--gold-peak);"></i> <strong>المشرف الميداني:</strong> User Not Found (CEH Master)</div>
+                    <div style="margin-top: 10px;"><i class="fas fa-flag-checkered"></i> <strong>المستوى الحالي:</strong> متقدم - قمة الاحتراف</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- إحصائيات سريعة متوازنة -->
+        <div class="grid-balanced" style="margin-bottom: 52px;">
+            <div class="card-cyber" style="padding: 24px; text-align: center;">
+                <i class="fas fa-tasks" style="font-size: 2.2rem; color: var(--cyber-glow);"></i>
+                <h3 style="margin-top: 8px;">المهام المنجزة</h3>
+                <p style="font-size: 2.2rem; font-weight: 800;">17</p>
+                <small>من أصل 23 تحدياً عملياً</small>
+            </div>
+            <div class="card-cyber" style="padding: 24px; text-align: center;">
+                <i class="fas fa-chart-simple" style="font-size: 2.2rem; color: var(--cyber-glow);"></i>
+                <h3>نسبة الإتقان العملي</h3>
+                <p style="font-size: 2.2rem; font-weight: 800;">89%</p>
+                <small>تقييم المشرفين الميدانيين</small>
+            </div>
+            <div class="card-cyber" style="padding: 24px; text-align: center;">
+                <i class="fas fa-medal" style="font-size: 2.2rem; color: var(--cyber-glow);"></i>
+                <h3>القمة السيبرانية</h3>
+                <p style="font-weight: 800; font-size: 1.2rem;">🏔️ محلل اختراق معتمد</p>
+                <small>شهادة كفاءة عملية</small>
+            </div>
+        </div>
+
+        <!-- القسم الرئيسي: ملف المهارات + التحديات بنسبة متوازنة 40% 60% -->
+        <div style="display: grid; grid-template-columns: 0.95fr 1.2fr; gap: 36px; margin-bottom: 55px;">
+            <!-- ملف المهارات -->
+            <div class="card-cyber" style="padding: 32px;">
+                <div style="display: flex; gap: 12px; align-items: center; border-bottom: 2px solid var(--border-cyber); padding-bottom: 16px;">
+                    <i class="fas fa-microchip" style="font-size: 1.8rem; color: var(--cyber-glow);"></i>
+                    <h2>الملف المهاري التفصيلي</h2>
+                </div>
+                <div style="margin-top: 28px;">
+                    <div><span><i class="fas fa-shield-virus"></i> تحليل الثغرات الأمنية</span><span style="float: left;">94%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="94"></div></div>
+                    <div style="margin-top: 20px;"><span><i class="fas fa-network-wired"></i> إدارة المخاطر السيبرانية</span><span style="float: left;">82%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="82"></div></div>
+                    <div style="margin-top: 20px;"><span><i class="fas fa-bug"></i> تحليل الطب الشرعي الرقمي</span><span style="float: left;">87%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="87"></div></div>
+                    <div style="margin-top: 20px;"><span><i class="fas fa-brain"></i> التفكير الهجومي/الدفاعي</span><span style="float: left;">96%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="96"></div></div>
+                </div>
+                <div style="margin-top: 32px; background: rgba(0,240,255,0.08); border-radius: 24px; padding: 18px;">
+                    <i class="fas fa-award" style="color: var(--gold-peak);"></i> <strong>أوسمة عسير السيبرانية:</strong>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px;">
+                        <span class="badge-level"><i class="fas fa-dragon"></i> درع السراة</span>
+                        <span class="badge-level" style="border-right-color: var(--red-alert);"><i class="fas fa-skull"></i> مخترق القمم</span>
+                        <span class="badge-level"><i class="fas fa-cloud-moon"></i> حارس الضباب الرقمي</span>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 28px;" id="downloadProfileBtn"><i class="fas fa-download"></i> تحميل الملف المهاري (PDF)</button>
+            </div>
+
+            <!-- التحديات العملية -->
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                    <h2><i class="fas fa-skull-crosswalk"></i> ميدان التحديات العملية</h2>
+                    <span class="badge-level"><i class="fas fa-sync-alt"></i> تفاعلي مباشر</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 26px;">
+                    <div class="card-cyber" style="padding: 22px;">
+                        <div><i class="fas fa-user-secret" style="color: var(--red-alert);"></i> <span class="badge-level">سيناريو واقعي</span></div>
+                        <h3 style="margin: 10px 0 8px;">هندسة اجتماعية متقدمة – محاكاة اختراق</h3>
+                        <p>تحليل حادثة تصيد احتيالي كامل، تقديم تقرير استجابة الحوادث مع ضوابط أمنية.</p>
+                        <div class="skill-track"><div class="skill-fill" style="width: 72%;"></div></div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 14px;"><span>الإنجاز 72%</span><button class="btn-outline" onclick="alert('📎 رفع الأدلة: PDF + فيديو توضيحي + تحليل')"><i class="fas fa-cloud-upload-alt"></i> رفع الدليل</button></div>
+                    </div>
+                    <div class="card-cyber" style="padding: 22px;">
+                        <div><i class="fas fa-code"></i> <span class="badge-level">مشروع مصغر</span></div>
+                        <h3>تطوير قواعد كشف الاختراق (Snort/Suricata)</h3>
+                        <p>كتابة 3 قواعد لكشف هجمات الويب واختبارها في بيئة معزولة.</p>
+                        <div class="skill-track"><div class="skill-fill" style="width: 48%;"></div></div>
+                        <div style="margin-top: 14px; display: flex; justify-content: space-between;"><span>تقدم 48%</span><button class="btn-outline" onclick="alert('رفع ملفات القواعد وتقرير الاختبار مع لقطة شاشة')"><i class="fas fa-code-branch"></i> رفع الأدلة</button></div>
+                    </div>
+                    <div class="card-cyber" style="padding: 22px;">
+                        <div><i class="fas fa-chart-line"></i> <span class="badge-level">ميداني / CTF</span></div>
+                        <h3>تحليل حادثة اختراق (Capture The Flag)</h3>
+                        <p>استخراج المؤشرات (IOCs) وتقرير الطب الشرعي الرقمي.</p>
+                        <div class="skill-track"><div class="skill-fill" style="width: 93%;"></div></div>
+                        <div style="margin-top: 14px; display: flex; justify-content: space-between;"><span>93% مكتمل</span><button class="btn-outline" onclick="alert('✅ تم رفع التقرير النهائي سابقاً، بانتظار مراجعة المشرف الميداني')"><i class="fas fa-check-circle"></i> تم الرفع</button></div>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 28px;"><i class="fas fa-plus-circle"></i> طلب تحدٍ جديد من المشرف الميداني</button>
+            </div>
+        </div>
+
+        <!-- ملاحظات المشرفين المتوازنة -->
+        <div class="card-cyber" style="padding: 36px; margin-bottom: 50px;">
+            <h2><i class="fas fa-comment-dots"></i> توجيهات وإشادات المشرفين</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px;">
+                <div style="background: rgba(0,240,255,0.05); border-radius: 24px; padding: 22px;">
+                    <i class="fas fa-university" style="color: var(--cyber-glow); font-size: 1.6rem;"></i>
+                    <h3 style="margin-top: 6px;">المشرف الأكاديمي: User Not Found</h3>
+                    <p>"ريماس لديها قدرة تحليلية استثنائية. مستوى التطبيق العملي ممتاز ويعكس فهماً حقيقياً للثغرات. يوصى بالمزيد في الطب الشرعي."</p>
+                    <div class="skill-track mt-2"><div class="skill-fill" style="width: 90%;"></div></div>
+                    <small>التقييم الأكاديمي: 90%</small>
+                </div>
+                <div style="background: rgba(212,168,67,0.05); border-radius: 24px; padding: 22px;">
+                    <i class="fas fa-briefcase" style="color: var(--gold-peak); font-size: 1.6rem;"></i>
+                    <h3>المشرف الميداني: User Not Found</h3>
+                    <p>"أداء ميداني رائع في محاكاة الهندسة الاجتماعية والاستجابة للحوادث. ريماس مهيأة للانتقال إلى تدريب متقدم في الشركات."</p>
+                    <div class="skill-track"><div class="skill-fill" style="width: 92%;"></div></div>
+                    <small>تقييم المهارة الميدانية: 92%</small> 
+                </div>
+            </div>
+        </div>
+
+        <!-- هوية عسير والرؤية -->
+        <div class="card-cyber" style="padding: 40px; text-align: center;">
+            <h2 style="color: var(--gold-peak);">هوية المنصة | عسير × سيبراني</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 45px; margin: 32px 0 20px;">
+                <div><i class="fas fa-palette fa-2x"></i><br><strong>الألوان</strong><br>أخضر الجبل، ذهبي القمة، أزرق سيبراني</div>
+                <div><i class="fas fa-mountain fa-2x"></i><br><strong>الإلهام</strong><br>تضاريس عسير + نقوش القط + نجوم السراة</div>
+                <div><i class="fas fa-eye fa-2x"></i><br><strong>الرؤية</strong><br>"تقييم عالمي عادل من قلب عسير"</div>
+            </div>
+            <p style="max-width: 800px; margin: 0 auto;">منصة قِمَم تدمج التراث العسيري الأصيل مع التقنيات السيبرانية الحديثة، لتقديم ملف مهاري حقيقي للطلاب المتميزين عملياً، ودعم سوق العمل بالكفاءات الحقيقية بعيداً عن الحفظ والتذكر.</p>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 28px; border-top: 1px solid var(--border-cyber); margin-top: 20px; background: var(--bg-surface);">
+        <p>© 2026 منصة قِمَم – التقييم العملي للأمن السيبراني | مستوحاة من هوية منطقة عسير.</p>
+    </footer>
+
+    <script>
+        // Mouse Trail Canvas (Enhanced Moving Particles)
+        const canvas = document.getElementById('mouseCanvas');
+        const ctxCanvas = canvas.getContext('2d');
+        let trail = [];
+        let mouseX = 0, mouseY = 0;
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 5 + 2;
+                this.alpha = 0.8;
+                this.color = `hsl(${Math.random() * 30 + 45}, 100%, 58%)`;
+                this.life = 1;
+                this.decay = 0.025;
+            }
+            update() {
+                this.life -= this.decay;
+                this.alpha = this.life * 0.7;
+                this.size *= 0.97;
+                return this.life > 0;
+            }
+            draw() {
+                ctxCanvas.save();
+                ctxCanvas.globalAlpha = this.alpha;
+                ctxCanvas.shadowBlur = 6;
+                ctxCanvas.shadowColor = '#00f0ff';
+                ctxCanvas.fillStyle = this.color;
+                ctxCanvas.beginPath();
+                ctxCanvas.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctxCanvas.fill();
+                ctxCanvas.restore();
+            }
+        }
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            for (let i = 0; i < 2; i++) {
+                trail.push(new Particle(mouseX + (Math.random() - 0.5) * 7, mouseY + (Math.random() - 0.5) * 7));
+            }
+            if (trail.length > 110) trail = trail.slice(-90);
+        });
+        function animateTrail() {
+            requestAnimationFrame(animateTrail);
+            ctxCanvas.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < trail.length; i++) {
+                if (!trail[i].update()) {
+                    trail.splice(i, 1);
+                    i--;
+                } else {
+                    trail[i].draw();
+                }
+            }
+        }
+        animateTrail();
+
+        // Theme Toggle (Dark by default)
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const bodyEl = document.body;
+        themeBtn.addEventListener('click', () => {
+            bodyEl.classList.toggle('light');
+        });
+
+        // Animate Skill Fill with intersection observer
+        const fillBars = document.querySelectorAll('.skill-fill[data-width]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.getAttribute('data-width');
+                    if (width) entry.target.style.width = width + '%';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        fillBars.forEach(bar => observer.observe(bar));
+
+        // manual for existing static widths
+        window.addEventListener('load', () => {
+            fillBars.forEach(bar => {
+                const w = bar.getAttribute('data-width');
+                if (w && !bar.style.width) bar.style.width = w + '%';
+            });
+            const downloadBtn = document.getElementById('downloadProfileBtn');
+            if(downloadBtn) downloadBtn.addEventListener('click', () => alert("📄 تم إنشاء الملف المهاري لريماس القحطاني بتنسيق PDF شامل بنسبة كفاءة 89% وتوصيات المشرفين."));
+        });
+    </script>
+</body>
+</html>
